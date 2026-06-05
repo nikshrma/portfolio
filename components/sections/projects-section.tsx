@@ -17,16 +17,8 @@ export function ProjectsSection() {
         {projects.map((project) => (
           <Card
             key={project.slug}
-            className="overflow-hidden bg-card/85 transition-colors hover:border-blue-300/35"
+            className="bg-card/85 transition-colors hover:border-blue-300/35"
           >
-            <div className="border-b border-border bg-slate-950/70 p-4">
-              <div className="flex aspect-[16/9] items-center justify-center rounded-md border border-blue-300/15 bg-[linear-gradient(135deg,rgba(59,130,246,0.18),rgba(99,102,241,0.08)_45%,rgba(15,23,42,0.8))]">
-                <div className="text-center">
-                  <p className="font-mono text-sm text-blue-200">{project.title}</p>
-                  <p className="mt-2 text-xs text-slate-500">screenshot placeholder</p>
-                </div>
-              </div>
-            </div>
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <CardTitle>{project.title}</CardTitle>
