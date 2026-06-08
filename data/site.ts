@@ -74,7 +74,7 @@ export const projects: Project[] = [
     slug: "relay",
     featured: true,
     github: "https://github.com/nikshrma/relay",
-    liveUrl: "#",
+    liveUrl: "https://relay.nikshrma.dev",
     image: "/projects/relay.svg",
     description:
       "A real-time chat platform built from scratch using native WebSockets, PostgreSQL, and Express. Built to understand how modern messaging systems work under the hood without relying on Socket.IO or managed real-time services.",
