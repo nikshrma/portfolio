@@ -1,4 +1,5 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Download, Eye, Github, Linkedin, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { profile } from "@/data/site";
 
@@ -26,8 +27,9 @@ const contacts = [
 export function ContactSection() {
   return (
     <section id="contact" className="section-shell">
-      <p className="section-kicker">Contact</p>
+      <p className="section-kicker">Contact & Resume</p>
       <h2 className="section-title">Open to internships, collaboration, and serious engineering work.</h2>
+      
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {contacts.map((contact) => {
           const Icon = contact.icon;
@@ -47,6 +49,31 @@ export function ContactSection() {
           );
         })}
       </div>
+
+      <Card className="mt-8 bg-[linear-gradient(135deg,rgba(37,99,235,0.08),rgba(15,23,42,0.5))] border-blue-900/30">
+        <div className="flex flex-col items-center justify-between gap-6 p-6 md:flex-row md:p-8">
+          <div className="text-center md:text-left">
+            <h3 className="text-lg font-medium text-white">Looking for more details?</h3>
+            <p className="mt-2 text-slate-400">
+              View or download my resume for a complete overview of my experience.
+            </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button asChild>
+              <a href={profile.resumeDownload} download>
+                <Download size={17} />
+                Download Resume
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={profile.resumeView}>
+                <Eye size={17} />
+                View Resume
+              </a>
+            </Button>
+          </div>
+        </div>
+      </Card>
     </section>
   );
 }

@@ -14,6 +14,15 @@ export function Navbar() {
 
   useEffect(() => {
     const getActiveSection = () => {
+      // Check if user has scrolled to the bottom of the page
+      if (
+        Math.ceil(window.innerHeight + window.scrollY) >=
+        document.documentElement.scrollHeight - 50
+      ) {
+        setActiveSection(navItems[navItems.length - 1].href);
+        return;
+      }
+
       const scrollPosition = window.scrollY + 120;
       const sections = navItems
         .map((item) => {
@@ -55,16 +64,19 @@ export function Navbar() {
         </a>
         <div className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => (
-            <Button key={item.href} asChild variant="ghost" size="sm">
-              <a
-                href={item.href}
-                className={cn(
-                  "transition-all duration-200",
-                  activeSection === item.href
-                    ? "text-[15px] text-blue-300"
-                    : "text-sm text-slate-300"
-                )}
-              >
+            <Button 
+              key={item.href} 
+              asChild 
+              variant="ghost" 
+              size="sm"
+              className={cn(
+                "rounded-full transition-all duration-300",
+                activeSection === item.href
+                  ? "bg-blue-500/10 font-medium text-blue-200"
+                  : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
+              )}
+            >
+              <a href={item.href}>
                 {item.label}
               </a>
             </Button>
@@ -87,10 +99,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-md px-3 py-2 transition-all duration-200 hover:bg-slate-900 hover:text-white",
+                  "rounded-md px-3 py-2 text-sm transition-all duration-300",
                   activeSection === item.href
-                    ? "text-[15px] text-blue-300"
-                    : "text-sm text-slate-300"
+                    ? "bg-blue-500/10 font-medium text-blue-200"
+                    : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
                 )}
                 onClick={() => setOpen(false)}
               >

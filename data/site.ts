@@ -37,8 +37,7 @@ export const navItems = [
   { label: "Home", href: "#home" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Resume", href: "#resume" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact & Resume", href: "#contact" },
 ] as const;
 
 export const skills: SkillGroup[] = [
