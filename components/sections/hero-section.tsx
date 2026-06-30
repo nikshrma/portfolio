@@ -4,7 +4,10 @@ import { profile } from "@/data/site";
 
 export function HeroSection() {
   return (
-    <section id="home" className="container grid min-h-[calc(100vh-4rem)] items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-20">
+    <section
+      id="home"
+      className="container grid min-h-[calc(100vh-4rem)] items-center gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-20"
+    >
       <div className="animate-fade-up">
         <p className="section-kicker">{profile.tagline}</p>
         <h1 className="mt-5 max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-6xl md:text-7xl">
@@ -38,6 +41,8 @@ Nikhil Sharma
 
 Languages:
 - TypeScript
+- C++
+- Go
 - JavaScript
 - SQL
 

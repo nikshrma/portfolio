@@ -43,7 +43,7 @@ export const navItems = [
 export const skills: SkillGroup[] = [
   {
     title: "Languages",
-    skills: ["TypeScript", "JavaScript", "SQL"],
+    skills: ["TypeScript", "JavaScript", "Go", "C++", "SQL"],
   },
   {
     title: "Frontend",
@@ -51,19 +51,26 @@ export const skills: SkillGroup[] = [
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express", "WebSockets", "REST"],
+    skills: [
+      "Node.js",
+      "Express",
+      "WebSockets",
+      "REST",
+      "POSIX Sockets",
+      "Multithreading",
+    ],
   },
   {
     title: "Database",
-    skills: ["PostgreSQL", "MongoDB", "Prisma"],
+    skills: ["PostgreSQL", "MongoDB", "Prisma", "Redis"],
   },
   {
     title: "Infrastructure",
-    skills: ["Docker", "Nginx", "Linux", "AWS"],
+    skills: ["Docker", "Nginx", "Linux", "AWS", "GitHub Actions"],
   },
   {
-    title: "Learning",
-    skills: ["Redis", "Kafka", "Kubernetes", "SystemDesign"],
+    title: "Exploring",
+    skills: ["Kafka", "Kubernetes", "System Design"],
   },
 ];
 
@@ -95,6 +102,23 @@ export const projects: Project[] = [
       "JWT",
       "Docker",
     ],
+  },
+  {
+    title: "Ariadne",
+    slug: "ariadne",
+    featured: true,
+    github: "https://github.com/nikshrma/ariadne",
+    liveUrl: "#",
+    image: "/projects/ariadne.svg",
+    description:
+      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
+    highlights: [
+      "Manual HTTP/1.1 request parsing, routing, and response generation over raw POSIX sockets",
+      "Thread pool-based request processing using std::thread, mutexes, and condition variables",
+      "Extensible middleware pipeline with chained handlers and a fluent response API",
+      "Dynamic routing with parameterized routes (e.g. /users/:id) and Content-Length-based body parsing",
+    ],
+    tech: ["C++", "POSIX Sockets", "Multithreading"],
   },
   {
     title: "Wallet System",
@@ -152,22 +176,5 @@ export const projects: Project[] = [
       "Docker",
       "Zod",
     ],
-  },
-  {
-    title: "Portfolio Website",
-    slug: "portfolio",
-    featured: false,
-    github: "https://github.com/nikshrma/portfolio",
-    liveUrl: "https://nikshrma.dev",
-    image: "/projects/portfolio.svg",
-    description:
-      "A personal portfolio focused on showcasing engineering projects, backend architecture interests, and ongoing learning in distributed systems, DevOps, and modern web infrastructure.",
-    highlights: [
-      "Built using Next.js App Router",
-      "Fully responsive and static-export compatible",
-      "Structured content-driven architecture",
-      "Cloudflare Pages deployment ready",
-    ],
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
   },
 ];
