@@ -39,6 +39,6 @@ export const whoIAm = {
   ],
   outsideTheCode: [
     "I've always enjoyed understanding things deeply rather than memorizing them. That approach has helped me maintain a 9.96 GPA, but more importantly, it has made learning something I genuinely look forward to rather than something I have to do.",
-    "Outside of software, you'll usually find me reading, learning Japanese, watching films or anime, or simply exploring something new. Curiosity doesn't really stop when I close my editor—it just finds a different subject.",
+    "Outside of software, you'll usually find me reading, learning Japanese, watching films or anime, or simply exploring something new. Curiosity doesn't really stop when I close my editor, it instead just finds a different subject.",
   ],
 };
