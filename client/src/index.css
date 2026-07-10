@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─────────────────────────────────────────────
+   DESIGN SYSTEM: Quiet Modernism
+   Swiss editorial minimalism × engineering culture
+   Instrument Serif (display) + Inter (UI) + JetBrains Mono (code)
+   Signature accent: #1D4ED8
+───────────────────────────────────────────── */
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* ── Light Mode ── */
+:root {
+  --radius: 2px;
+
+  /* Core palette */
+  --background: oklch(0.985 0.003 80);       /* warm off-white #FAFAF8 */
+  --foreground: oklch(0.14 0.005 60);         /* near-black #111110 */
+
+  /* Surfaces */
+  --card: oklch(0.975 0.003 80);
+  --card-foreground: oklch(0.14 0.005 60);
+  --popover: oklch(0.985 0.003 80);
+  --popover-foreground: oklch(0.14 0.005 60);
+
+  /* Brand blue accent — used sparingly */
+  --primary: oklch(0.45 0.2 264);            /* #1D4ED8 */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* Muted / secondary */
+  --secondary: oklch(0.96 0.003 80);
+  --secondary-foreground: oklch(0.40 0.007 60);
+  --muted: oklch(0.96 0.003 80);
+  --muted-foreground: oklch(0.62 0.014 60);
+
+  /* Accent (hover surfaces) */
+  --accent: oklch(0.96 0.003 80);
+  --accent-foreground: oklch(0.14 0.005 60);
+
+  /* Borders */
+  --border: oklch(0.88 0.004 80);
+  --input: oklch(0.88 0.004 80);
+  --ring: oklch(0.45 0.2 264);
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* Ghost numeral opacity */
+  --ghost-numeral-opacity: 0.1;
+
+  /* Rule opacity */
+  --rule-opacity: 0.16;
+}
+
+/* ── Dark Mode ── */
+.dark {
+  --background: oklch(0.115 0.004 60);       /* deep charcoal #0E0E0D */
+  --foreground: oklch(0.92 0.005 80);          /* warm off-white #E8E6E1 */
+
+  --card: oklch(0.165 0.005 60);
+  --card-foreground: oklch(0.92 0.005 80);
+  --popover: oklch(0.165 0.005 60);
+  --popover-foreground: oklch(0.92 0.005 80);
+
+  --primary: oklch(0.62 0.22 264);            /* brighter, more saturated blue in dark */
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.195 0.005 60);
+  --secondary-foreground: oklch(0.85 0.008 80);
+  --muted: oklch(0.195 0.005 60);
+  --muted-foreground: oklch(0.78 0.013 80);
+
+  --accent: oklch(0.195 0.005 60);
+  --accent-foreground: oklch(0.94 0.005 80);
+
+  --border: oklch(1 0 0 / 0.12);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.55 0.2 264);
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --ghost-numeral-opacity: 0.14;
+  --rule-opacity: 0.22;
+}
+
+/* ── Base Styles ── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    line-height: 1.6;
+  }
+
+  /* Selection */
+  ::selection {
+    background: oklch(0.45 0.2 264 / 0.15);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background: oklch(0.55 0.2 264 / 0.25);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.6 0.005 60 / 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.6 0.005 60 / 0.5);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    @apply cursor-pointer;
+  }
+}
+
+/* ── Typography Utilities ── */
+@layer components {
+  /* Display — Instrument Serif */
+  .font-display {
+    font-family: 'Instrument Serif', 'Georgia', serif;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* Mono — JetBrains Mono */
+  .font-mono-code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+  }
+
+  /* Ghost section numerals */
+  .ghost-numeral {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(120px, 16vw, 200px);
+    line-height: 1;
+    opacity: var(--ghost-numeral-opacity);
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+    color: var(--foreground);
+  }
+
+  /* Gutter label — small uppercase annotation */
+  .gutter-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    opacity: 0.85;
+  }
+
+  /* Horizontal rule */
+  .rule {
+    border: none;
+    border-top: 1px solid oklch(from var(--foreground) l c h / var(--rule-opacity));
+  }
+
+  /* Container */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    max-width: 1180px;
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Link style */
+  .link-underline {
+    position: relative;
+    text-decoration: none;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 280ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+
+  /* Section spacing */
+  .section-gap {
+    padding-top: clamp(80px, 9vw, 132px);
+    padding-bottom: clamp(80px, 9vw, 132px);
+  }
+
+  /* Diagram SVG */
+  .diagram-svg {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+}
+
+/* ── Framer Motion Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
