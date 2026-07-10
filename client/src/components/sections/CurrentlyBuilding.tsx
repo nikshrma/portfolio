@@ -6,7 +6,12 @@
 import { currentlyBuilding } from "@/data/projects";
 import EditorialHeading from "@/components/EditorialHeading";
 import { motion } from "framer-motion";
-import { fadeUp, staggerContainer, staggerItem, viewportOptions } from "@/hooks/useScrollReveal";
+import {
+  fadeUp,
+  staggerContainer,
+  staggerItem,
+  viewportOptions,
+} from "@/hooks/useScrollReveal";
 
 export default function CurrentlyBuilding() {
   const project = currentlyBuilding[0];
@@ -50,7 +55,10 @@ export default function CurrentlyBuilding() {
           >
             Active Development
           </span>
-          <hr className="flex-1 border-0 border-t" style={{ borderColor: "rgba(255,255,255,0.12)" }} />
+          <hr
+            className="flex-1 border-0 border-t"
+            style={{ borderColor: "rgba(255,255,255,0.12)" }}
+          />
         </motion.div>
 
         <motion.div
@@ -78,7 +86,11 @@ export default function CurrentlyBuilding() {
             <div className="md:pt-4">
               <p
                 className="leading-relaxed mb-8"
-                style={{ fontSize: "16px", color: "currentColor", opacity: 0.80 }}
+                style={{
+                  fontSize: "16px",
+                  color: "currentColor",
+                  opacity: 0.8,
+                }}
               >
                 {project.description}
               </p>
@@ -90,10 +102,10 @@ export default function CurrentlyBuilding() {
                   Stack
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {project.technologies.map(tech => (
+                  {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono-code text-xs px-2.5 py-1 rounded-sm"
+                      className="font-mono-code text-xs px-2.5 py-1 rounded-sm max-md:max-w-full max-md:min-w-0 max-md:whitespace-normal max-md:break-words"
                       style={{
                         border: "1px solid rgba(255,255,255,0.14)",
                         color: "currentColor",
@@ -143,7 +155,10 @@ export default function CurrentlyBuilding() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-sm leading-relaxed" style={{ opacity: 0.75, color: "currentColor" }}>
+                  <p
+                    className="text-sm leading-relaxed"
+                    style={{ opacity: 0.75, color: "currentColor" }}
+                  >
                     {challenge}
                   </p>
                 </motion.div>

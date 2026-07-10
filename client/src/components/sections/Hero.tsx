@@ -7,8 +7,8 @@ import { profile } from "@/data/profile";
 import { social } from "@/data/social";
 import { motion } from "framer-motion";
 
-const GITHUB = social.find(s => s.label === "GitHub");
-const DEVTO = social.find(s => s.label === "Dev.to");
+const GITHUB = social.find((s) => s.label === "GitHub");
+const DEVTO = social.find((s) => s.label === "Dev.to");
 
 const easing = [0.23, 1, 0.32, 1] as const;
 
@@ -71,11 +71,16 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.45, ease: easing }}
             className="grid md:grid-cols-2 gap-8 mt-12 max-w-3xl"
           >
-            <p className="text-foreground/78 leading-relaxed" style={{ fontSize: "16px" }}>
+            <p
+              className="text-foreground/78 leading-relaxed"
+              style={{ fontSize: "16px" }}
+            >
               {profile.description}
             </p>
             <p className="text-foreground/62 leading-relaxed text-sm">
-              I study how software works beneath the surface — not just how to use it, but why it behaves the way it does under load, across networks, and at scale.
+              I study how software works beneath the surface, not just how to
+              use it, but why it behaves the way it does under load, across
+              networks, and at scale.
             </p>
           </motion.div>
 
