@@ -29,6 +29,191 @@ export interface SmallProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: "proteus",
+    title: "Proteus",
+    subtitle: "Systems benchmarking across storage architectures",
+    description:
+      "A systems benchmark comparing equivalent Go and Node.js backends across five progressively realistic storage architectures, using k6, Prometheus, Grafana, pprof, and Clinic.js to measure not just performance, but why it changes.",
+    longDescription:
+      "A systems benchmark comparing equivalent Go and Node.js backends across five progressively realistic storage architectures, using k6, Prometheus, Grafana, pprof, and Clinic.js to measure not just performance, but why it changes.",
+    challenges: [
+      "Designing identical HTTP services in Go and Node.js while ensuring the runtime remained the only meaningful variable between implementations.",
+      "Isolating storage architecture as the independent variable by evolving one backend component at a time without changing the public API or workload.",
+      "Building a reproducible benchmarking pipeline with dedicated load generation, observability, and profiling infrastructure across multiple machines.",
+      "Interpreting performance beyond requests per second by correlating throughput, latency, runtime profiles, and infrastructure metrics.",
+    ],
+    architecturalDecisions: [
+      {
+        decision: "Stable storage interface across all benchmark versions",
+        rationale:
+          "Every storage backend implements the same interface, allowing memory, PostgreSQL, Redis, and cached architectures to be swapped without changing request handling or benchmark methodology.",
+      },
+      {
+        decision: "Identical APIs across Go and Node.js",
+        rationale:
+          "Both implementations expose the same routes, request flow, and storage abstraction so performance differences primarily reflect runtime and ecosystem behavior rather than application design.",
+      },
+      {
+        decision: "Integrated observability and profiling",
+        rationale:
+          "Combined Prometheus metrics, Grafana dashboards, Go pprof, and Clinic.js flame graphs to understand the causes of performance differences instead of relying solely on benchmark numbers.",
+      },
+    ],
+    tradeoffs: [
+      {
+        choice: "End-to-end service benchmarks over microbenchmarks",
+        tradeoff:
+          "Provides insights closer to production systems, but makes it harder to attribute every performance difference to a single language feature.",
+      },
+      {
+        choice: "Warm-run methodology instead of statistical averaging",
+        tradeoff:
+          "Reflects steady-state application performance after runtime warmup while avoiding noisy cold-start measurements, though it does not report variance across runs.",
+      },
+      {
+        choice: "Raw SQL over ORMs",
+        tradeoff:
+          "Removes ORM overhead as a benchmark variable and keeps comparisons focused on runtime, networking, and storage behavior, at the cost of additional implementation effort.",
+      },
+    ],
+    technologies: [
+      "Go",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+      "k6",
+      "pprof",
+      "Clinic.js",
+    ],
+    githubUrl: "https://github.com/nikshrma/proteus",
+    isLive: false,
+    status: "active",
+    diagram: {
+      description:
+        "One k6 workload targets equivalent Go and Node.js services that share the same HTTP behavior and storage contract. Each benchmark run swaps a single persistence design beneath that contract while Prometheus, Grafana, pprof, and Clinic.js capture the resulting runtime behavior.",
+      nodes: [
+        { id: "load", label: "k6 Workload\n70/30 Mix", type: "external" },
+        { id: "go", label: "Go Service\nnet/http", type: "server" },
+        { id: "node", label: "Node Service\nExpress", type: "server" },
+        { id: "api", label: "Stable API\n/shorten + /:code", type: "service" },
+        { id: "store", label: "Store\nContract", type: "proxy" },
+        { id: "memory", label: "v1 Memory\nMap", type: "database" },
+        { id: "sharded", label: "v2 32-Shard\nMemory", type: "database" },
+        { id: "postgres", label: "v3\nPostgreSQL", type: "database" },
+        { id: "redis", label: "v4\nRedis", type: "database" },
+        { id: "cached", label: "v5 Redis\n+ PostgreSQL", type: "database" },
+        { id: "metrics", label: "Prometheus\n/metrics", type: "service" },
+        { id: "grafana", label: "Grafana\nDashboards", type: "service" },
+        { id: "profiles", label: "pprof /\nClinic.js", type: "service" },
+      ],
+      edges: [
+        { from: "load", to: "go", label: "same script" },
+        { from: "load", to: "node", label: "same script" },
+        { from: "go", to: "api" },
+        { from: "node", to: "api" },
+        { from: "api", to: "store", label: "read/write" },
+        { from: "store", to: "memory" },
+        { from: "store", to: "sharded" },
+        { from: "store", to: "postgres" },
+        { from: "store", to: "redis" },
+        { from: "store", to: "cached" },
+        { from: "api", to: "metrics" },
+        { from: "metrics", to: "grafana" },
+        { from: "api", to: "profiles" },
+      ],
+    },
+  },
+  {
+    id: "ariadne",
+    title: "Ariadne",
+    subtitle: "HTTP framework in Modern C++",
+    description:
+      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
+    longDescription:
+      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
+    challenges: [
+      "Implementing a complete HTTP/1.1 request lifecycle directly on top of POSIX sockets without relying on existing networking libraries.",
+      "Correctly supporting persistent HTTP/1.1 connections while handling connection reuse, timeouts, and graceful shutdown.",
+      "Designing an Express-inspired middleware pipeline that supports request interception, early termination, and sequential execution.",
+      "Building a concurrent request processing model using a custom thread pool without introducing race conditions or resource leaks.",
+    ],
+    architecturalDecisions: [
+      {
+        decision: "Express-inspired middleware pipeline",
+        rationale:
+          "Built request processing around composable middleware, allowing authentication, logging, validation, and other cross-cutting concerns to execute before route handlers.",
+      },
+      {
+        decision: "Dynamic routing with parameter extraction",
+        rationale:
+          "Implemented support for parameterized routes (/users/:id) and automatic extraction of route parameters instead of limiting the framework to exact path matching.",
+      },
+      {
+        decision: "Persistent HTTP/1.1 connections",
+        rationale:
+          "Designed the server around Keep-Alive semantics instead of closing the socket after every request, aligning the framework with modern HTTP behavior.",
+      },
+      {
+        decision: "Fixed-size thread pool",
+        rationale:
+          "Used a reusable worker pool to process concurrent client connections while avoiding the overhead of creating a new thread per request.",
+      },
+    ],
+    tradeoffs: [
+      {
+        choice: "Thread pool over event-driven architecture",
+        tradeoff:
+          "A thread pool keeps the implementation straightforward and leverages true parallelism on multicore CPUs, though it consumes more resources than an epoll-based event loop at very high connection counts.",
+      },
+      {
+        choice: "Linear route matching over routing tries",
+        tradeoff:
+          "Sequential route lookup keeps the implementation simple and readable. A trie or radix tree would improve scalability for applications with thousands of registered routes.",
+      },
+      {
+        choice: "Manual HTTP parsing over parser libraries",
+        tradeoff:
+          "Parsing HTTP requests internally provided a much deeper understanding of the protocol at the cost of significantly more implementation complexity.",
+      },
+    ],
+    technologies: ["C++", "POSIX Sockets", "Multithreading"],
+    githubUrl: "https://github.com/nikshrma/ariadne",
+    isLive: false,
+    status: "active",
+    diagram: {
+      description:
+        "Connection flow from TCP acceptor through thread-pool dispatch into a worker thread that owns the request lifecycle, including parsing, middleware, routing, handling, and keep-alive response flow.",
+      nodes: [
+        { id: "tcp", label: "TCP Socket", type: "external" },
+        { id: "accept", label: "Server Socket\nAcceptor", type: "server" },
+        { id: "pool", label: "Thread Pool", type: "service" },
+        { id: "worker", label: "Worker Thread", type: "server" },
+        { id: "parser", label: "HTTP Request\nParsing", type: "service" },
+        { id: "mw", label: "Middleware\nPipeline", type: "service" },
+        { id: "router", label: "Route Matching", type: "service" },
+        { id: "handler", label: "Route Handler", type: "server" },
+        { id: "response", label: "Send HTTP\nResponse", type: "service" },
+        { id: "close", label: "Close\nConnection", type: "external" },
+      ],
+      edges: [
+        { from: "tcp", to: "accept" },
+        { from: "accept", to: "pool" },
+        { from: "pool", to: "worker" },
+        { from: "worker", to: "parser" },
+        { from: "parser", to: "mw" },
+        { from: "mw", to: "router" },
+        { from: "router", to: "handler" },
+        { from: "handler", to: "response" },
+        { from: "response", to: "worker", label: "keep-alive" },
+        { from: "response", to: "close" },
+      ],
+    },
+  },
+  {
     id: "relay",
     title: "Relay",
     subtitle: "Real-time messaging infrastructure",
@@ -91,7 +276,8 @@ export const featuredProjects: FeaturedProject[] = [
     liveUrl: "https://relay.nikshrma.dev",
     status: "active",
     diagram: {
-      description: "Frontend hooks and clients connect to REST and WebSocket backends, with Redis Pub/Sub for cross-instance delivery and Prisma/PostgreSQL for persistence.",
+      description:
+        "Frontend hooks and clients connect to REST and WebSocket backends, with Redis Pub/Sub for cross-instance delivery and Prisma/PostgreSQL for persistence.",
       nodes: [
         { id: "auth", label: "AuthContext", type: "client" },
         { id: "history", label: "useMessages", type: "client" },
@@ -114,181 +300,6 @@ export const featuredProjects: FeaturedProject[] = [
         { from: "ws-server", to: "redis", bidirectional: true },
         { from: "ws-server", to: "prisma" },
         { from: "prisma", to: "pg" },
-      ],
-    },
-  },
-  {
-    id: "ariadne",
-    title: "Ariadne",
-    subtitle: "HTTP framework in Modern C++",
-    description:
-      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
-    longDescription:
-      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
-    challenges: [
-      "Implementing a complete HTTP/1.1 request lifecycle directly on top of POSIX sockets without relying on existing networking libraries.",
-      "Correctly supporting persistent HTTP/1.1 connections while handling connection reuse, timeouts, and graceful shutdown.",
-      "Designing an Express-inspired middleware pipeline that supports request interception, early termination, and sequential execution.",
-      "Building a concurrent request processing model using a custom thread pool without introducing race conditions or resource leaks.",
-    ],
-    architecturalDecisions: [
-      {
-        decision: "Express-inspired middleware pipeline",
-        rationale:
-          "Built request processing around composable middleware, allowing authentication, logging, validation, and other cross-cutting concerns to execute before route handlers.",
-      },
-      {
-        decision: "Dynamic routing with parameter extraction",
-        rationale:
-          "Implemented support for parameterized routes (/users/:id) and automatic extraction of route parameters instead of limiting the framework to exact path matching.",
-      },
-      {
-        decision: "Persistent HTTP/1.1 connections",
-        rationale:
-          "Designed the server around Keep-Alive semantics instead of closing the socket after every request, aligning the framework with modern HTTP behavior.",
-      },
-      {
-        decision: "Fixed-size thread pool",
-        rationale:
-          "Used a reusable worker pool to process concurrent client connections while avoiding the overhead of creating a new thread per request.",
-      },
-    ],
-    tradeoffs: [
-      {
-        choice: "Thread pool over event-driven architecture",
-        tradeoff:
-          "A thread pool keeps the implementation straightforward and leverages true parallelism on multicore CPUs, though it consumes more resources than an epoll-based event loop at very high connection counts.",
-      },
-      {
-        choice: "Linear route matching over routing tries",
-        tradeoff:
-          "Sequential route lookup keeps the implementation simple and readable. A trie or radix tree would improve scalability for applications with thousands of registered routes.",
-      },
-      {
-        choice: "Manual HTTP parsing over parser libraries",
-        tradeoff:
-          "Parsing HTTP requests internally provided a much deeper understanding of the protocol at the cost of significantly more implementation complexity.",
-      },
-    ],
-    technologies: ["C++", "POSIX Sockets", "Multithreading"],
-    githubUrl: "https://github.com/nikshrma/ariadne",
-    isLive: false,
-    status: "active",
-    diagram: {
-      description: "Connection flow from TCP acceptor through thread-pool dispatch into a worker thread that owns the request lifecycle, including parsing, middleware, routing, handling, and keep-alive response flow.",
-      nodes: [
-        { id: "tcp", label: "TCP Socket", type: "external" },
-        { id: "accept", label: "Server Socket\nAcceptor", type: "server" },
-        { id: "pool", label: "Thread Pool", type: "service" },
-        { id: "worker", label: "Worker Thread", type: "server" },
-        { id: "parser", label: "HTTP Request\nParsing", type: "service" },
-        { id: "mw", label: "Middleware\nPipeline", type: "service" },
-        { id: "router", label: "Route Matching", type: "service" },
-        { id: "handler", label: "Route Handler", type: "server" },
-        { id: "response", label: "Send HTTP\nResponse", type: "service" },
-        { id: "close", label: "Close\nConnection", type: "external" },
-      ],
-      edges: [
-        { from: "tcp", to: "accept" },
-        { from: "accept", to: "pool" },
-        { from: "pool", to: "worker" },
-        { from: "worker", to: "parser" },
-        { from: "parser", to: "mw" },
-        { from: "mw", to: "router" },
-        { from: "router", to: "handler" },
-        { from: "handler", to: "response" },
-        { from: "response", to: "worker", label: "keep-alive" },
-        { from: "response", to: "close" },
-      ],
-    },
-  },
-  {
-    id: "wallet-system",
-    title: "Wallet System",
-    subtitle: "Transactional financial ledger",
-    description:
-      "A full-stack digital wallet platform built as a TurboRepo monorepo. Designed to explore transaction safety, authentication, CI/CD pipelines, Docker-based deployments, webhook processing, and scalable application architecture.",
-    longDescription:
-      "A full-stack digital wallet platform built as a TurboRepo monorepo. Designed to explore transaction safety, authentication, CI/CD pipelines, Docker-based deployments, webhook processing, and scalable application architecture.",
-    challenges: [
-      "Maintaining transactional consistency during concurrent peer-to-peer transfers while preventing double-spending and race conditions.",
-      "Processing asynchronous bank webhook events securely without trusting external payloads by default.",
-      "Sharing database models, UI components, and TypeScript types across multiple applications within a single monorepo.",
-      "Coordinating authentication, wallet operations, and payment workflows while preserving clear separation of concerns.",
-    ],
-    architecturalDecisions: [
-      {
-        decision: "TurboRepo monorepo architecture",
-        rationale:
-          "Structured the system as separate applications with shared packages for database access, UI components, and TypeScript configuration to keep cross-application changes consistent.",
-      },
-      {
-        decision: "Row-level database locking for transfers",
-        rationale:
-          "Protected balance updates using database transactions and row-level locking to ensure concurrent transfers cannot produce inconsistent account balances.",
-      },
-      {
-        decision: "Dedicated webhook service",
-        rationale:
-          "Isolated bank webhook processing into a separate Express application, keeping external payment events independent from user-facing request handling.",
-      },
-      {
-        decision: "Shared Prisma package",
-        rationale:
-          "Centralized the Prisma schema and generated client so every application interacts with the database through a single source of truth.",
-      },
-    ],
-    tradeoffs: [
-      {
-        choice: "Database locking over optimistic concurrency",
-        tradeoff:
-          "Row-level locking guarantees correctness for financial transfers but introduces additional database contention under heavy concurrent workloads.",
-      },
-      {
-        choice: "Separate webhook service over integrating into the main application",
-        tradeoff:
-          "Isolating webhook processing improves separation of concerns and fault isolation, at the cost of deploying and maintaining another service.",
-      },
-      {
-        choice: "Monorepo over multiple repositories",
-        tradeoff:
-          "A single workspace simplifies code sharing and coordinated changes across applications, though it requires additional build orchestration and tighter package coupling.",
-      },
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Express",
-      "TurboRepo",
-      "Docker",
-      "GitHub Actions",
-      "NextAuth",
-    ],
-    githubUrl: "https://github.com/nikshrma/wallet-system",
-    isLive: false,
-    status: "active",
-    diagram: {
-      description: "TurboRepo workspace flow connecting user-facing and webhook applications to shared packages and a central Prisma-backed PostgreSQL database.",
-      nodes: [
-        { id: "client", label: "User Client", type: "external" },
-        { id: "bank", label: "Banking\nProvider", type: "external" },
-        { id: "user-app", label: "User Application\n(Next.js)", type: "server" },
-        { id: "webhook", label: "Webhook Handler\n(Express.js)", type: "server" },
-        { id: "ui", label: "UI Components", type: "service" },
-        { id: "store", label: "State Management", type: "service" },
-        { id: "db-package", label: "Database Client\n(Prisma)", type: "service" },
-        { id: "pg", label: "PostgreSQL", type: "database" },
-      ],
-      edges: [
-        { from: "client", to: "user-app" },
-        { from: "bank", to: "webhook" },
-        { from: "user-app", to: "ui" },
-        { from: "user-app", to: "store" },
-        { from: "user-app", to: "db-package" },
-        { from: "webhook", to: "db-package" },
-        { from: "db-package", to: "pg" },
       ],
     },
   },
@@ -324,6 +335,25 @@ export const currentlyBuilding: FeaturedProject[] = [
 ];
 
 export const smallProjects: SmallProject[] = [
+  {
+    id: "wallet-system",
+    title: "Wallet System",
+    description:
+      "A full-stack digital wallet built as a TurboRepo monorepo, featuring transactional transfers, row-level database locking, shared packages, and webhook-based payment processing.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Express",
+      "TurboRepo",
+      "Docker",
+      "GitHub Actions",
+      "NextAuth",
+    ],
+    githubUrl: "https://github.com/nikshrma/wallet-system",
+    isLive: false,
+  },
   {
     id: "medium-clone",
     title: "Medium Clone",

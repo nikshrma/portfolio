@@ -112,7 +112,7 @@ export default function Hero() {
               </a>
             )}
             <a
-              href="#about"
+              href="#projects"
               className="font-mono-code text-xs tracking-wider uppercase text-foreground/38 hover:text-foreground/70 transition-colors duration-200 link-underline"
             >
               View Work ↓
