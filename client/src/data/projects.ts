@@ -272,7 +272,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Docker",
     ],
     githubUrl: "https://github.com/nikshrma/relay",
-    isLive: true,
+    isLive: false,
     liveUrl: "https://relay.nikshrma.dev",
     status: "active",
     diagram: {
