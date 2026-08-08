@@ -307,23 +307,23 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const currentlyBuilding: FeaturedProject[] = [
   {
-    id: "ariadne-current",
-    title: "Ariadne",
-    subtitle: "HTTP framework in Modern C++",
+    id: "heimdall-current",
+    title: "Heimdall",
+    subtitle: "Production oriented HTTP gateway in Go",
     description:
-      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
+      "A production-oriented HTTP gateway built from scratch in Go, featuring reverse proxying, configurable routing, load balancing, and active backend health checks.",
     longDescription:
-      "An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.",
+      "A production-oriented HTTP gateway built from scratch in Go — reverse proxying, configurable routing, load balancing, and active backend health checks, with resilience, rate limiting, and observability planned.",
     challenges: [
-      "Replace linear route matching with a radix tree for faster routing.",
-      "Replace thread-per-connection with an event-driven epoll architecture.",
-      "Introduce zero-copy file serving using sendfile() for static assets.",
-      "Explore adaptive thread pool sizing instead of a fixed worker count.",
+      "Design a circuit breaker that prevents cascading failures without masking temporary backend recovery.",
+      "Determine when retries help availability — and when they create a retry storm that makes an unhealthy backend worse.",
+      "Implement a concurrent token-bucket rate limiter and reason about burst capacity, refill rates, and per-client fairness.",
+      "Design observability that makes failures diagnosable under load — structured logs, metrics, latency distributions, and backend-level visibility.",
     ],
     architecturalDecisions: [],
     tradeoffs: [],
-    technologies: ["C++", "POSIX Sockets", "Multithreading"],
-    githubUrl: "https://github.com/nikshrma/ariadne",
+    technologies: ["Go", "zerlog", "net/http"],
+    githubUrl: "https://github.com/nikshrma/heimdall",
     isLive: false,
     status: "active",
     diagram: {
