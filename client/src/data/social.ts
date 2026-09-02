@@ -14,7 +14,7 @@ export const social: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/nikhil-sharma-4a1a57350/",
+    url: "https://www.linkedin.com/in/nikshrma/",
     handle: "Nikhil Sharma",
     description: "Professional network",
   },
