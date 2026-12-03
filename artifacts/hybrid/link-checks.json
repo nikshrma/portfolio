@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://github.com/nikshrma",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/proteus",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/ariadne",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/relay",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/heimdall",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/wallet-system",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/nikshrma/medium",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6/why-i-ditched-socketio-for-raw-websockets-and-what-i-learned-55i6",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6/why-i-chose-a-dual-protocol-architecture-rest-websockets-4co0",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6/the-websocket-auth-problem-cookies-vs-bearer-tokens-4eel",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6/the-stale-closure-bug-that-haunted-my-chat-app-khp",
+    "status": 200
+  },
+  {
+    "url": "https://dev.to/nikhilsharma6/i-built-a-real-time-chat-app-from-scratch-heres-what-i-learned",
+    "status": 404
+  },
+  {
+    "url": "https://www.linkedin.com/in/nikshrma/",
+    "status": 999
+  }
+]

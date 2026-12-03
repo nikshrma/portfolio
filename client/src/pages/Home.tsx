@@ -2,8 +2,9 @@
 // Assembles all sections in order.
 // All content is data-driven — no hardcoded portfolio info in components.
 
+import { usePrintEntrances } from "@/hooks/usePrintEntrances";
 import Navigation from "@/components/layout/Navigation";
-import PageLoader from "@/components/layout/PageLoader";
+import { MotionConfig } from "framer-motion";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
@@ -15,21 +16,29 @@ import TechnicalWriting from "@/components/sections/TechnicalWriting";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
+  const ref = usePrintEntrances();
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <PageLoader />
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <FeaturedProjects />
-        <CurrentlyBuilding />
-        <EngineeringNotebook />
-        <MoreProjects />
-        <TechnicalWriting />
-        <Contact />
-      </main>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div
+        ref={ref}
+        className="portfolio min-h-screen bg-background text-foreground"
+      >
+        <a className="skip-to-content" href="#main-content">
+          Skip to content
+        </a>
+        <Navigation />
+        <main id="main-content">
+          <Hero />
+          <FeaturedProjects />
+          <CurrentlyBuilding />
+          <About />
+          <Skills />
+          <EngineeringNotebook />
+          <MoreProjects />
+          <TechnicalWriting />
+          <Contact />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }

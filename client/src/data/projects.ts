@@ -29,101 +29,102 @@ export interface SmallProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    id: "proteus",
-    title: "Proteus",
-    subtitle: "Systems benchmarking across storage architectures",
+    id: "heimdall",
+    title: "Heimdall",
+    subtitle: "Resilience-focused API gateway in Go",
     description:
-      "A systems benchmark comparing equivalent Go and Node.js backends across five progressively realistic storage architectures, using k6, Prometheus, Grafana, pprof, and Clinic.js to measure not just performance, but why it changes.",
+      "A Go reverse proxy and API gateway built to study failure under load, combining circuit breaking, bounded retries, and rate limiting with reproducible chaos experiments and detailed recovery analysis.",
     longDescription:
-      "A systems benchmark comparing equivalent Go and Node.js backends across five progressively realistic storage architectures, using k6, Prometheus, Grafana, pprof, and Clinic.js to measure not just performance, but why it changes.",
+      "A Go reverse proxy and API gateway built to study failure under load, combining circuit breaking, bounded retries, and rate limiting with reproducible chaos experiments and detailed recovery analysis.",
     challenges: [
-      "Designing identical HTTP services in Go and Node.js while ensuring the runtime remained the only meaningful variable between implementations.",
-      "Isolating storage architecture as the independent variable by evolving one backend component at a time without changing the public API or workload.",
-      "Building a reproducible benchmarking pipeline with dedicated load generation, observability, and profiling infrastructure across multiple machines.",
-      "Interpreting performance beyond requests per second by correlating throughput, latency, runtime profiles, and infrastructure metrics.",
+      "Tracing cascading backend failures to transport connection churn and ephemeral port exhaustion during retry-heavy workloads, rather than faulty breaker logic.",
+      "Coordinating atomic circuit breaker transitions and serialized recovery probes without allowing concurrent requests to overwhelm a recovering backend.",
+      "Bounding retry latency with explicit transport timeouts while preventing duplicate side effects and premature response writes to clients.",
+      "Correlating container failures, breaker state transitions, and route-level errors to distinguish backend availability from actual gateway routing eligibility.",
     ],
     architecturalDecisions: [
       {
-        decision: "Stable storage interface across all benchmark versions",
+        decision: "Fail fast when backends are ineligible",
         rationale:
-          "Every storage backend implements the same interface, allowing memory, PostgreSQL, Redis, and cached architectures to be swapped without changing request handling or benchmark methodology.",
+          "Reject requests immediately when every backend is breaker-gated or excluded, bounding resource consumption instead of accumulating queued requests during outages.",
       },
       {
-        decision: "Identical APIs across Go and Node.js",
+        decision: "Explicit transport pooling and timeouts",
         rationale:
-          "Both implementations expose the same routes, request flow, and storage abstraction so performance differences primarily reflect runtime and ecosystem behavior rather than application design.",
+          "Reuse warm connections and bound dial and response-header waits so retry-heavy traffic cannot compound connection churn with unbounded network stalls.",
       },
       {
-        decision: "Integrated observability and profiling",
+        decision: "Serialized probes with configurable cooldown",
         rationale:
-          "Combined Prometheus metrics, Grafana dashboards, Go pprof, and Clinic.js flame graphs to understand the causes of performance differences instead of relying solely on benchmark numbers.",
+          "Use atomic gating to admit one recovery probe at a time, with configurable cooldowns that reflect workload timescales and backend recovery behavior.",
       },
     ],
     tradeoffs: [
       {
-        choice: "End-to-end service benchmarks over microbenchmarks",
+        choice: "Passive recovery over background probing",
         tradeoff:
-          "Provides insights closer to production systems, but makes it harder to attribute every performance difference to a single language feature.",
+          "Inline failure tracking avoids synthetic polling overhead, but recovered backends remain unavailable until cooldown expires and incoming requests complete the required serialized probes.",
       },
       {
-        choice: "Warm-run methodology instead of statistical averaging",
+        choice: "Local rate limiting over Redis",
         tradeoff:
-          "Reflects steady-state application performance after runtime warmup while avoiding noisy cold-start measurements, though it does not report variance across runs.",
+          "Sharded in-memory token buckets avoid network hops and external dependencies, but limits remain local to each gateway instance rather than shared across replicas.",
       },
       {
-        choice: "Raw SQL over ORMs",
+        choice: "Response buffering over direct streaming",
         tradeoff:
-          "Removes ORM overhead as a benchmark variable and keeps comparisons focused on runtime, networking, and storage behavior, at the cost of additional implementation effort.",
+          "Buffering prevents partial responses from reaching clients before retry decisions are final, at the cost of heap usage proportional to response body size.",
       },
     ],
     technologies: [
       "Go",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Redis",
+      "net/http",
       "Docker",
       "Prometheus",
       "Grafana",
       "k6",
-      "pprof",
-      "Clinic.js",
+      "zerolog",
     ],
-    githubUrl: "https://github.com/nikshrma/proteus",
+    githubUrl: "https://github.com/nikshrma/heimdall",
     isLive: false,
     status: "active",
     diagram: {
       description:
-        "One k6 workload targets equivalent Go and Node.js services that share the same HTTP behavior and storage contract. Each benchmark run swaps a single persistence design beneath that contract while Prometheus, Grafana, pprof, and Clinic.js capture the resulting runtime behavior.",
+        "Requests pass through route matching and rate limiting before retry policy selects an eligible backend through its circuit breaker. A pooled HTTP transport records outcomes, while Prometheus and Grafana expose behavior during Docker chaos experiments.",
       nodes: [
-        { id: "load", label: "k6 Workload\n70/30 Mix", type: "external" },
-        { id: "go", label: "Go Service\nnet/http", type: "server" },
-        { id: "node", label: "Node Service\nExpress", type: "server" },
-        { id: "api", label: "Stable API\n/shorten + /:code", type: "service" },
-        { id: "store", label: "Store\nContract", type: "proxy" },
-        { id: "memory", label: "v1 Memory\nMap", type: "database" },
-        { id: "sharded", label: "v2 32-Shard\nMemory", type: "database" },
-        { id: "postgres", label: "v3\nPostgreSQL", type: "database" },
-        { id: "redis", label: "v4\nRedis", type: "database" },
-        { id: "cached", label: "v5 Redis\n+ PostgreSQL", type: "database" },
-        { id: "metrics", label: "Prometheus\n/metrics", type: "service" },
-        { id: "grafana", label: "Grafana\nDashboards", type: "service" },
-        { id: "profiles", label: "pprof /\nClinic.js", type: "service" },
+        { id: "client", label: "HTTP Client", type: "client" },
+        { id: "router", label: "Radix-tree\nRouter", type: "service" },
+        { id: "limiter", label: "Sharded\nToken Buckets", type: "service" },
+        {
+          id: "retry",
+          label: "Retry Policy\nResponse Buffer",
+          type: "service",
+        },
+        { id: "balancer", label: "Round-Robin\nBalancer", type: "service" },
+        {
+          id: "breaker",
+          label: "Circuit Breaker\nPer Backend",
+          type: "service",
+        },
+        { id: "proxy", label: "Reverse Proxy\nHTTP Transport", type: "proxy" },
+        { id: "backends", label: "Backend\nContainers", type: "server" },
+        { id: "chaos", label: "Chaos Runner\nDocker API", type: "external" },
+        { id: "metrics", label: "Prometheus", type: "service" },
+        { id: "grafana", label: "Grafana", type: "service" },
       ],
       edges: [
-        { from: "load", to: "go", label: "same script" },
-        { from: "load", to: "node", label: "same script" },
-        { from: "go", to: "api" },
-        { from: "node", to: "api" },
-        { from: "api", to: "store", label: "read/write" },
-        { from: "store", to: "memory" },
-        { from: "store", to: "sharded" },
-        { from: "store", to: "postgres" },
-        { from: "store", to: "redis" },
-        { from: "store", to: "cached" },
-        { from: "api", to: "metrics" },
+        { from: "client", to: "router" },
+        { from: "router", to: "limiter" },
+        { from: "limiter", to: "retry", label: "allowed" },
+        { from: "retry", to: "balancer", label: "select / reselect" },
+        { from: "balancer", to: "breaker", label: "eligibility" },
+        { from: "breaker", to: "proxy", label: "admitted" },
+        { from: "proxy", to: "backends" },
+        { from: "proxy", to: "breaker", label: "record outcome" },
+        { from: "chaos", to: "backends", label: "stop / revive" },
+        { from: "proxy", to: "metrics", label: "metrics" },
         { from: "metrics", to: "grafana" },
-        { from: "api", to: "profiles" },
+        { from: "chaos", to: "grafana", label: "annotations" },
       ],
     },
   },
@@ -305,34 +306,7 @@ export const featuredProjects: FeaturedProject[] = [
   },
 ];
 
-export const currentlyBuilding: FeaturedProject[] = [
-  {
-    id: "heimdall-current",
-    title: "Heimdall",
-    subtitle: "Production oriented HTTP gateway in Go",
-    description:
-      "A production-oriented HTTP gateway built from scratch in Go, featuring reverse proxying, configurable routing, load balancing, and active backend health checks.",
-    longDescription:
-      "A production-oriented HTTP gateway built from scratch in Go — reverse proxying, configurable routing, load balancing, and active backend health checks, with resilience, rate limiting, and observability planned.",
-    challenges: [
-      "Design a circuit breaker that prevents cascading failures without masking temporary backend recovery.",
-      "Determine when retries help availability — and when they create a retry storm that makes an unhealthy backend worse.",
-      "Implement a concurrent token-bucket rate limiter and reason about burst capacity, refill rates, and per-client fairness.",
-      "Design observability that makes failures diagnosable under load — structured logs, metrics, latency distributions, and backend-level visibility.",
-    ],
-    architecturalDecisions: [],
-    tradeoffs: [],
-    technologies: ["Go", "zerlog", "net/http"],
-    githubUrl: "https://github.com/nikshrma/heimdall",
-    isLive: false,
-    status: "active",
-    diagram: {
-      description: "",
-      nodes: [],
-      edges: [],
-    },
-  },
-];
+export const currentlyBuilding: FeaturedProject[] = [];
 
 export const smallProjects: SmallProject[] = [
   {
@@ -370,6 +344,27 @@ export const smallProjects: SmallProject[] = [
       "Zod",
     ],
     githubUrl: "https://github.com/nikshrma/medium",
+    isLive: false,
+  },
+  {
+    id: "proteus",
+    title: "Proteus",
+    description:
+      "A systems benchmark comparing Go and Node.js across five storage architectures, using reproducible workloads, runtime profiling, and observability to explain performance differences.",
+    technologies: [
+      "Go",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Prometheus",
+      "Grafana",
+      "k6",
+      "pprof",
+      "Clinic.js",
+    ],
+    githubUrl: "https://github.com/nikshrma/proteus",
     isLive: false,
   },
 ];

@@ -52,7 +52,10 @@ interface ElkLayoutGraph {
 }
 
 function splitLabel(label: string): string[] {
-  const explicitLines = label.split(/\n/).map(line => line.trim()).filter(Boolean);
+  const explicitLines = label
+    .split(/\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
   if (explicitLines.length > 1) return explicitLines.slice(0, 3);
 
   const words = label.split(/\s+/).filter(Boolean);
@@ -78,17 +81,22 @@ function splitLabel(label: string): string[] {
 
 function measureLabel(label: string): DiagramLabelMetrics {
   const lines = splitLabel(label);
-  const longest = Math.max(...lines.map(line => line.length), 0);
+  const longest = Math.max(...lines.map((line) => line.length), 0);
   const estimatedWidth = longest * (FONT_SIZE * 0.68) + HORIZONTAL_PADDING * 2;
 
   return {
     lines,
-    width: Math.max(MIN_NODE_WIDTH, Math.min(MAX_NODE_WIDTH, Math.ceil(estimatedWidth))),
+    width: Math.max(
+      MIN_NODE_WIDTH,
+      Math.min(MAX_NODE_WIDTH, Math.ceil(estimatedWidth)),
+    ),
     height: NODE_HEIGHT,
   };
 }
 
-function toPoint(point: { x?: number; y?: number } | undefined): DiagramPoint | null {
+function toPoint(
+  point: { x?: number; y?: number } | undefined,
+): DiagramPoint | null {
   if (typeof point?.x !== "number" || typeof point?.y !== "number") return null;
   return { x: point.x + DIAGRAM_PADDING_X, y: point.y + DIAGRAM_PADDING_Y };
 }
@@ -99,7 +107,10 @@ function midpoint(points: DiagramPoint[]): DiagramPoint | undefined {
 
   let totalLength = 0;
   for (let i = 1; i < points.length; i += 1) {
-    totalLength += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+    totalLength += Math.hypot(
+      points[i].x - points[i - 1].x,
+      points[i].y - points[i - 1].y,
+    );
   }
 
   const half = totalLength / 2;
@@ -124,10 +135,13 @@ function midpoint(points: DiagramPoint[]): DiagramPoint | undefined {
   return points[Math.floor(points.length / 2)];
 }
 
-export async function layoutDiagram(diagram: DiagramData): Promise<LaidOutDiagram | null> {
+export async function layoutDiagram(
+  diagram: DiagramData,
+  direction: "RIGHT" | "DOWN" = "RIGHT",
+): Promise<LaidOutDiagram | null> {
   if (!diagram.nodes.length) return null;
 
-  const sizedNodes = diagram.nodes.map(node => {
+  const sizedNodes = diagram.nodes.map((node) => {
     const metrics = measureLabel(node.label);
     return { node, metrics };
   });
@@ -136,10 +150,11 @@ export async function layoutDiagram(diagram: DiagramData): Promise<LaidOutDiagra
     id: "root",
     layoutOptions: {
       "elk.algorithm": "layered",
-      "elk.direction": "RIGHT",
+      "elk.direction": direction,
       "elk.edgeRouting": "ORTHOGONAL",
-      "elk.layered.spacing.nodeNodeBetweenLayers": "96",
-      "elk.spacing.nodeNode": "60",
+      "elk.layered.spacing.nodeNodeBetweenLayers":
+        direction === "DOWN" ? "56" : "96",
+      "elk.spacing.nodeNode": direction === "DOWN" ? "28" : "60",
       "elk.padding": `[top=${DIAGRAM_PADDING_Y},left=${DIAGRAM_PADDING_X},bottom=${DIAGRAM_PADDING_Y},right=${DIAGRAM_PADDING_X}]`,
       "elk.layered.nodePlacement.strategy": "BRANDES_KOEPF",
       "elk.layered.crossingMinimization.strategy": "LAYER_SWEEP",
@@ -153,14 +168,25 @@ export async function layoutDiagram(diagram: DiagramData): Promise<LaidOutDiagra
       id: `edge-${index}`,
       sources: [edge.from],
       targets: [edge.to],
-      labels: edge.label ? [{ id: `label-${index}`, text: edge.label, width: edge.label.length * 6.5 + 8, height: 12 }] : [],
+      labels: edge.label
+        ? [
+            {
+              id: `label-${index}`,
+              text: edge.label,
+              width: edge.label.length * 6.5 + 8,
+              height: 12,
+            },
+          ]
+        : [],
     })),
   };
 
   const laidOut = (await elk.layout(elkGraph as never)) as ElkLayoutGraph;
 
   const nodes: LaidOutNode[] = sizedNodes.map(({ node, metrics }) => {
-    const laidOutNode = laidOut.children?.find((child: ElkLayoutNode) => child.id === node.id);
+    const laidOutNode = laidOut.children?.find(
+      (child: ElkLayoutNode) => child.id === node.id,
+    );
     return {
       ...node,
       x: (laidOutNode?.x ?? 0) + DIAGRAM_PADDING_X,
@@ -172,7 +198,9 @@ export async function layoutDiagram(diagram: DiagramData): Promise<LaidOutDiagra
   });
 
   const edges: LaidOutEdge[] = diagram.edges.map((edge, index) => {
-    const laidOutEdge = laidOut.edges?.find((candidate: ElkLayoutEdge) => candidate.id === `edge-${index}`);
+    const laidOutEdge = laidOut.edges?.find(
+      (candidate: ElkLayoutEdge) => candidate.id === `edge-${index}`,
+    );
     const section = laidOutEdge?.sections?.[0];
     const points = [
       toPoint(section?.startPoint),

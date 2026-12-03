@@ -1,0 +1,514 @@
+NIKHIL SHARMA
+FULL STACK DEVELOPER
+BACKEND ENGINEER
+Building systems
+from the
+socket up.
+[
+]
+INDIA / NIKSHRMA.DEV
+
+Computer Science student passionate about building scalable web applications, distributed systems and modern backend infrastructure.
+
+GitHub
+Dev.to
+View Work ↓
+
+I study how software works beneath the surface, not just how to use it, but why it behaves the way it does under load, across networks, and at scale.
+
+FEATURED WORK
+Projects✳
+
+Engineering decisions, architectural tradeoffs, and the problems that made each system interesting.
+
+Systems benchmarking across storage architectures
+GitHub
+PROTEUS
+KEY DECISION
+Stable storage interface across all benchmark versions
+
+Every storage backend implements the same interface, allowing memory, PostgreSQL, Redis, and cached architectures to be swapped without changing request handling or benchmark methodology.
+
+≋
+
+A systems benchmark comparing equivalent Go and Node.js backends across five progressively realistic storage architectures, using k6, Prometheus, Grafana, pprof, and Clinic.js to measure not just performance, but why it changes.
+
+Pin decision
++
+Go
+Node.js
+Express
+PostgreSQL
+Redis
+Docker
+Prometheus
+Grafana
+k6
+pprof
+Clinic.js
+Engineering details
++
+System Architecture
+⊞
+HTTP framework in Modern C++
+GitHub
+Ariadne
+KEY DECISION
+Express-inspired middleware pipeline
+
+Built request processing around composable middleware, allowing authentication, logging, validation, and other cross-cutting concerns to execute before route handlers.
+
+{ }
+
+An Express-inspired HTTP framework built from scratch in Modern C++ — raw POSIX sockets, manual HTTP/1.1 parsing, and a hand-rolled thread pool, with no external networking libraries.
+
+Pin decision
++
+C++
+POSIX Sockets
+Multithreading
+Engineering details
++
+System Architecture
+⊞
+Real-time messaging infrastructure
+GitHub
+relay
+KEY DECISION
+Raw WebSockets instead of Socket.IO
+
+Implemented the protocol directly using the ws library to understand connection lifecycle, message framing, authentication, and event handling without framework abstractions.
+
+↔
+
+A real-time chat platform built from scratch using native WebSockets, PostgreSQL, and Express. Built to understand how modern messaging systems work under the hood without relying on Socket.IO or managed real-time services.
+
+Pin decision
++
+React
+TypeScript
+Express
+PostgreSQL
+Prisma
+WebSockets
+JWT
+Docker
+Engineering details
++
+System Architecture
+⊞
+ACTIVE DEVELOPMENT
+[ + ]
+Heimdall
+✳
+
+A production-oriented HTTP gateway built from scratch in Go, featuring reverse proxying, configurable routing, load balancing, and active backend health checks.
+
+STACK
+Go
+zerlog
+net/http
+Follow on GitHub
+OPEN ENGINEERING PROBLEMS
+↯
+
+Design a circuit breaker that prevents cascading failures without masking temporary backend recovery.
+
+↻
+
+Determine when retries help availability — and when they create a retry storm that makes an unhealthy backend worse.
+
+◴
+
+Implement a concurrent token-bucket rate limiter and reason about burst capacity, refill rates, and per-client fairness.
+
+⌁
+
+Design observability that makes failures diagnosable under load — structured logs, metrics, latency distributions, and backend-level visibility.
+
+BACKGROUND
+[ — ]
+The
+Engineer
+✳
+
+I am a Computer Science student who enjoys taking software apart to understand how it really works. I care less about using frameworks and more about the ideas underneath them, and the tradeoffs behind every abstraction.
+
+Most of my time goes into backend engineering. I like building things from first principles, whether that means implementing an HTTP server in Modern C++, benchmarking different runtimes, or exploring distributed systems, networking, and infrastructure to understand why production systems are designed the way they are.
+
+I document what I learn as I go. Writing forces me to organize my thoughts, challenge my assumptions, and explain ideas clearly enough that someone else can learn from them too.
+
+Outside
+the Code
+( )
+
+I've always enjoyed understanding things deeply rather than memorizing them. That approach has helped me maintain a 9.96 GPA, but more importantly, it has made learning something I genuinely look forward to rather than something I have to do.
+
+Outside of software, you'll usually find me reading, learning Japanese, watching films or anime, or simply exploring something new. Curiosity doesn't really stop when I close my editor, it instead just finds a different subject.
+
+ENGINEERING PHILOSOPHY
+Principles that
+have held up
+
+Not rules. Observations that have proven useful enough to keep.
+
+↗
+Learn by building from first principles.
+
+Reading about TCP is not the same as implementing a socket server. The gap between understanding and knowing is always a project built to learn.
+
+⊞
+Abstracting code makes future development easier.
+
+It is easy to write all the logic in one function and call it a day. Until you need to add a new service.
+
+—
+Simplicity scales.
+
+Complex systems fail in complex ways. The most maintainable architecture is the one that solves exactly the problem at hand.
+
+◎
+Performance follows understanding.
+
+You cannot optimize what you do not understand. Profiling and Measurement go a long way.
+
++
+Build software that remains maintainable.
+
+Code is read far more often than it is written. Clarity is one of the most desirable features.
+
+OBSERVABILITY STACK
+Grafana.
+Prometheus.
+Loki.
+
+Currently instrumenting systems with the Grafana stack — learning what production software actually looks like from the inside.
+
+Grafana
+
+Visualization and dashboards for metrics and logs
+
+Prometheus
+
+Time-series metrics collection and alerting
+
+Loki
+
+Log aggregation system designed for efficiency
+
+Systems
+Interests
+Concurrent Systems
++
+
+Thread safety, lock-free data structures, and the memory models that make them possible.
+
+Backend Infrastructure
++
+
+How services are deployed, scaled, and kept observable in production environments.
+
+Networking
++
+
+TCP/IP internals, HTTP semantics, WebSocket protocols, and socket programming.
+
+System Design
++
+
+Architectural patterns for building systems that remain correct and maintainable at scale.
+
+CRAFT
+{ }
+Technologies
+& Tools
+
+Grouped by domain. The categories reflect how I think about the stack, not alphabetical order.
+
+Languages
+{ }
+
+Primary tools of thought
+
+TypeScript
+JavaScript
+Go
+C++
+SQL
+Backend
+⌘
+
+Where the interesting problems live
+
+Node.js
+Express
+REST APIs
+WebSockets
+POSIX Sockets
+Multithreading
+Databases
+⊞
+
+Persistence and state management
+
+PostgreSQL
+MongoDB
+Prisma
+Redis
+Infrastructure
+↗
+
+The environment software runs in
+
+Docker
+Linux
+Nginx
+AWS
+GitHub Actions
+Monitoring
+◎
+
+Making systems observable and reliable
+
+Prometheus
+Grafana
+Loki
+Performance & Profiling
+↯
+
+Measuring the results
+
+k6
+pprof
+Clinic.js
+Frontend
+◒
+
+When the interface matters
+
+React
+Next.js
+Tailwind CSS
+Currently Exploring
+✳
+
+The frontier of current learning
+
+Kafka
+Kubernetes
+System Design
+FIELD NOTES
+NOT POLISHED ARTICLES. HONEST FIELD NOTES.
+Engineering
+Notebook
+
+Observations from benchmarking experiments, profiling sessions, and infrastructure investigations. These are working notes — documenting what I measured, what I found, and what it changed about how I think.
+
+BENCHMARKING
+2026-07
+Benchmarking Ariadne vs Go net/http vs Express
+
+Compared throughput and latency across three HTTP servers under identical Docker resource limits using k6, isolating I/O-bound vs CPU-bound behavior.
+
+C++
+Go
+Node.js
+k6
+Docker
+≋
+OBSERVATIONS
+01
+
+On a lightweight I/O-only workload, Express edged out Go net/http and Ariadne (751 vs 719 vs 707 req/s) by avoiding thread-handoff overhead entirely.
+
+02
+
+Under mixed I/O + CPU load, Ariadne reached throughput parity with Go net/http at 756 req/s once its thread pool was correctly sized.
+
+03
+
+Express's single-threaded event loop serialized fib(30) calls under the same load, pushing ramping p95 latency to 153ms - roughly 40x worse than Go or Ariadne.
+
+PROFILING
+2026-07
+Thread Pool Sizing vs Connection Concurrency
+
+A CPU-bound endpoint (fib(30)) collapsed throughput from hundreds of req/s to ~40 req/s, exposing a thread pool sized for parallelism instead of concurrency.
+
+C++
+Threading
+Docker
+⊞
+OBSERVATIONS
+01
+
+The pool was sized via hardware_concurrency() (4 threads), but after the keep-alive fix, each worker now owned an entire persistent connection.
+
+02
+
+With 200 concurrent k6 VUs and only 4 workers, 196 connections queued in the accept backlog regardless of individual request cost.
+
+03
+
+Resizing to 250 threads fixed it - RAM usage stayed under 15MB since Linux reserves 8MB of virtual, not physical, stack per thread.
+
+INFRASTRUCTURE
+2026-05
+Scaling WebSockets Across Instances with Redis Pub/Sub
+
+An in-memory Map<userId, WebSocket> worked for a single Node.js instance but broke the moment two users landed on different servers.
+
+Node.js
+Redis
+WebSockets
+↔
+OBSERVATIONS
+01
+
+Users on different server instances couldn't reach each other since connection state lived only in local process memory.
+
+02
+
+Publishing messages and presence events to Redis channels let every instance subscribe and deliver only to locally-held sockets.
+
+03
+
+The same pub/sub pattern extended cleanly to group-chat fan-out without changing the WebSocket event schema.
+
+ADDITIONAL WORK
++ +
+Smaller
+Experiments
+
+Projects built to understand specific systems and patterns.
+
+Wallet System
+◒
+
+A full-stack digital wallet built as a TurboRepo monorepo, featuring transactional transfers, row-level database locking, shared packages, and webhook-based payment processing.
+
+Next.js
+TypeScript
+PostgreSQL
+Prisma
+Express
+TurboRepo
+Docker
+GitHub Actions
+NextAuth
+GitHub
+Medium Clone
+Aa
+
+A full-stack publishing platform inspired by Medium, featuring a TypeScript backend, PostgreSQL persistence, JWT authentication, and a shared validation package published to npm.
+
+React
+TypeScript
+Express
+PostgreSQL
+Prisma
+JWT
+Docker
+Zod
+GitHub
+WRITING
+READ ON DEV.TO
+Technical
+Writing
+✳
+
+I write about backend engineering, distributed systems, networking, and the things I learn while building. Writing is how I verify understanding — if I cannot explain it clearly, I do not understand it well enough.
+
+Jul 4, 2026
+4 min
+Why I Ditched Socket.IO for Raw WebSockets (And What I Learned)
+
+Replacing Socket.IO with native WebSockets meant rebuilding reconnection logic, routing, and connection management-but it also revealed exactly what real-time abstractions hide.
+
+WebSockets
+Systems
+Architecture
+Read article
++
+Jun 25, 2026
+4 min
+Designing a REST + WebSocket Architecture
+
+Why my chat application uses REST for state synchronization and WebSockets exclusively for live events, and how that simplified scaling and backend design.
+
+Architecture
+REST
+WebSockets
+Read article
++
+Jun 3, 2026
+4 min
+The WebSocket Auth Problem: Cookies vs. Bearer Tokens
+
+Exploring cookie-based and bearer-token authentication during the WebSocket handshake, along with the trade-offs each approach introduces.
+
+Security
+Authentication
+WebSockets
+Read article
++
+Jun 14, 2026
+3 min
+The Stale Closure Bug That Haunted My Chat App
+
+A deep dive into one of React's most subtle bugs, how it affected real-time messaging, and the patterns I now use to avoid it.
+
+React
+Debugging
+JavaScript
+Read article
++
+May 26, 2026
+4 min
+I Built a Real-Time Chat App from Scratch — Here's What I Learned
+
+A reflection on building a real-time chat application end to end, including the protocol decisions, state management trade-offs, and architectural lessons that emerged along the way.
+
+Architecture
+WebSockets
+Systems
+Read article
++
+REACH OUT
+[ + ]
+Interested in
+distributed systems,
+backend engineering,
+or infrastructure?
+✳
+
+I am open to conversations about backend systems, engineering roles, and technical writing collaborations.
+
+Send an email
+GitHub
++
+
+@nikshrma
+
+Source code and open source work
+LinkedIn
++
+
+Nikhil Sharma
+
+Professional network
+Email
++
+
+nikshrma2006@gmail.com
+
+Direct message
+Resume
++
+
+Download PDF
+
+Full CV
+Nikhil Sharma [–]
+
+I walk with doubt, but I walk.
